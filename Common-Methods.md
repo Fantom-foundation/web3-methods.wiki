@@ -1,0 +1,140 @@
+# Web3.ETH
+
+The main package `web3.eth` contains simple API references that can help get certain information about the connected blockchain. 
+
+#### Checks
+- RPC - The web3 library requires a connection to the blockchain via RPC to allow interaction.
+
+### Block Number
+
+This will return the current block number.
+
+```
+web3.eth.getBlockNumber()
+//10169745
+```
+
+### Transaction Block Timeout
+
+This defines the amount of new blocks it should wait for until the first confirmation happens.
+
+```
+web3.eth.transactionBlockTimeout
+//50
+```
+
+### Transaction Confirmation Blocks
+
+This defines the number of blocks it requires until a transaction is considered confirmed.
+
+```
+web3.eth.transactionConfirmationBlocks
+//24
+```
+
+### Balance
+
+This returns the current balance of an address.
+
+```
+web3.eth.getBalance(address)
+//21022571213166010934 (In Wei)
+```
+
+* To get in ether
+```
+balance = await web3.eth.getBalance(address)
+web3.utils.fromWei(balance, 'ether')
+//21.022571213166010934
+```
+
+### Transaction
+
+This returns the details of a transaction using a transaction hash.
+
+```
+web3.eth.getTransaction(TXHASH)
+>
+{
+  blockHash: '0x000020fb000001fbd01e8df0358d9af09e1416af2d626e1c6f61b994cb210414',
+  blockNumber: 8911444,
+  from: '0x5ea89D6f46be3E783E45D094FF860f353e9C9c0c',
+  gas: 400000,
+  gasPrice: '202500000000',
+  maxFeePerGas: '402500000000',
+  maxPriorityFeePerGas: '2500000000',
+  hash: '0x3595d3619ef3feef4ebdf25151dfbe8faf7f441d8b23c54c9639762b3dae9dd9',
+  input: '0xde6fe4f70000000000000000000000007c860203119ba0b04397f3f76b5f246cdb3e1e7a00000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000003aae9f520b645505e38ccfcf3cc86db36b9fa8344d6f6559f3f5cb334fd0ae3789581ac11d92f105b0861a6cb2d8c192872e67f9ca881fd201755a302da1e6049ed683afe1fb93000000000000000000000000000000000000000000000000000000000000001b00000000000000000000000000000000000000000000000000000000000000645119903c000000000000000000000000cdc110ff963e5c4508bedcf5ff7795c9e526dfd5000000000000000000000000c0386d7ce06b4a633cc62f882270b4d6a3bc505c000000000000000000000000000000000000000000000000000000000000650d00000000000000000000000000000000000000000000000000000000',
+  nonce: 2134,
+  to: '0x41AC5bfA00634576FCa6E11E1932Bd1E5561085d',
+  transactionIndex: 0,
+  value: '0',
+  type: 2,
+  accessList: [],
+  chainId: '0xfa2',
+  v: '0x1',
+  r: '0x1949a4c918955921c3dec9e534e584dc36a10e9f2cc2db67ca0b3ff68e5512da',
+  s: '0xd42ea2f130ba0b93fe2b6791fb17b14bbad1ffcf79012f1432ff6e9de60cb9f'
+}
+```
+
+### Transaction Receipt
+
+This returns the receipt of a transaction using a transaction hash.
+
+```
+web3.eth.getTransactionReceipt(TXHASH)
+>
+{
+  blockHash: '0x000020fb000001fbd01e8df0358d9af09e1416af2d626e1c6f61b994cb210414',
+  blockNumber: 8911444,
+  contractAddress: null,
+  cumulativeGasUsed: 162910,
+  effectiveGasPrice: 202500000000,
+  from: '0x5ea89d6f46be3e783e45d094ff860f353e9c9c0c',
+  gasUsed: 162910,
+  logs: [],
+  logsBloom: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
+  status: false,
+  to: '0x41ac5bfa00634576fca6e11e1932bd1e5561085d',
+  transactionHash: '0x3595d3619ef3feef4ebdf25151dfbe8faf7f441d8b23c54c9639762b3dae9dd9',
+  transactionIndex: 0,
+  type: '0x2'
+}
+```
+
+### ChainID
+
+This returns the ChainID of the network of the connected blockchain.
+
+```
+web3.eth.getChainId()
+//4002
+```
+
+### Block Header Timeout
+
+This returns the amount of seconds it should wait for “newBlockHeaders” event before falling back to polling to fetch transaction receipt.
+
+```
+web3.eth.blockHeaderTimeout
+//10
+```
+
+### Transaction Polling Timeout
+
+This returns the number of seconds Web3 will wait for a receipt which confirms that a transaction was mined by the network. **Note**: If this method times out, the transaction may still be pending.
+
+```
+web3.eth.transactionPollingTimeout
+//7500
+```
+
+### Transaction Polling Interval
+
+This returns the number of seconds between Web3 calls for a receipt which confirms that a transaction was mined by the network.
+
+```
+web3.eth.transactionPollingInterval
+//1000
+```
