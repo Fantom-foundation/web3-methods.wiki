@@ -2,7 +2,7 @@
 
 The web3.eth.subscribe function lets you subscribe to specific events in the blockchain.
 
-#### Checks
+#### Note
 - Running a file containing web3.eth.subscribe function in the background will help subscribe to upcoming events
 
 ```
