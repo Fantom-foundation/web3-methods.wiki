@@ -166,3 +166,35 @@ web3.eth.getPastLogs({
     id: 'log_cb5abb09'
   },{...}]
 ```
+
+### signTransaction
+This method is used to sign transactions (used as a common method for multiple APIs found in different scripts). The functions used here:
+
+- getGasPrice: Returns the current gas price oracle. The gas price is determined by the last few blocks median gas price
+- getTransactionCount: Get the number of transactions sent from this address
+- signTransaction
+- sendSignedTransaction: Sends an already signed transaction
+
+```
+  const gas = await tx.estimateGas({ from: account });
+  const gasPrice = await web3.eth.getGasPrice();
+  const data = tx.encodeABI();
+  const nonce = await web3.eth.getTransactionCount(account);
+
+  var options = {
+    data,
+    gas,
+    gasPrice,
+    nonce,
+    chainId: 4002
+  };
+
+  if (contractGas) {
+    options.to = myContract.options.address;
+  }
+
+  const signedTx = await web3.eth.accounts.signTransaction(options, privateKey);
+  const receipt = await web3.eth.sendSignedTransaction(signedTx.rawTransaction);
+  console.log(`Transaction hash: ${receipt.transactionHash}`);
+//Transaction hash: 0x24c493abd7bba8f0c41a07ed9303fd68038c461202ee814e9af428ee773064eb
+```
