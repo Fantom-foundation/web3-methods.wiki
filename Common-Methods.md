@@ -2,7 +2,7 @@
 
 The main package `web3.eth` contains simple API references that can help get certain information about the connected blockchain. 
 
-#### Checks
+#### Note
 - RPC - The web3 library requires a connection to the blockchain via RPC to allow interaction.
 
 ### getBlockNumber
