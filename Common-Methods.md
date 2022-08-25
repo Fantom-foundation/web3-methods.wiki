@@ -5,7 +5,7 @@ The main package `web3.eth` contains simple API references that can help get cer
 #### Checks
 - RPC - The web3 library requires a connection to the blockchain via RPC to allow interaction.
 
-### Block Number
+### getBlockNumber
 
 This will return the current block number.
 
@@ -14,7 +14,7 @@ web3.eth.getBlockNumber()
 //10169745
 ```
 
-### Transaction Block Timeout
+### transactionBlockTimeout
 
 This defines the amount of new blocks it should wait for until the first confirmation happens.
 
@@ -23,7 +23,7 @@ web3.eth.transactionBlockTimeout
 //50
 ```
 
-### Transaction Confirmation Blocks
+### transactionConfirmationBlocks
 
 This defines the number of blocks it requires until a transaction is considered confirmed.
 
@@ -32,7 +32,7 @@ web3.eth.transactionConfirmationBlocks
 //24
 ```
 
-### Balance
+### getBalance
 
 This returns the current balance of an address.
 
@@ -48,7 +48,7 @@ web3.utils.fromWei(balance, 'ether')
 //21.022571213166010934
 ```
 
-### Transaction
+### getTransaction
 
 This returns the details of a transaction using a transaction hash.
 
@@ -78,7 +78,7 @@ web3.eth.getTransaction(TXHASH)
 }
 ```
 
-### Transaction Receipt
+### getTransactionReceipt
 
 This returns the receipt of a transaction using a transaction hash.
 
@@ -103,7 +103,7 @@ web3.eth.getTransactionReceipt(TXHASH)
 }
 ```
 
-### ChainID
+### getChainId
 
 This returns the ChainID of the network of the connected blockchain.
 
@@ -112,7 +112,7 @@ web3.eth.getChainId()
 //4002
 ```
 
-### Block Header Timeout
+### blockHeaderTimeout
 
 This returns the amount of seconds it should wait for “newBlockHeaders” event before falling back to polling to fetch transaction receipt.
 
@@ -121,7 +121,7 @@ web3.eth.blockHeaderTimeout
 //10
 ```
 
-### Transaction Polling Timeout
+### transactionPollingTimeout
 
 This returns the number of seconds Web3 will wait for a receipt which confirms that a transaction was mined by the network. **Note**: If this method times out, the transaction may still be pending.
 
@@ -130,7 +130,7 @@ web3.eth.transactionPollingTimeout
 //7500
 ```
 
-### Transaction Polling Interval
+### transactionPollingInterval
 
 This returns the number of seconds between Web3 calls for a receipt which confirms that a transaction was mined by the network.
 
