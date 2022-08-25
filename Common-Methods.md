@@ -138,3 +138,31 @@ This returns the number of seconds between Web3 calls for a receipt which confir
 web3.eth.transactionPollingInterval
 //1000
 ```
+
+### getPastLogs
+
+This returns the past logs using arguments like address, topics, fromBlock and toBlock (all arguments aren't required). 
+
+```
+web3.eth.getPastLogs({
+      fromBlock: 8958578,
+      address: CONTRACT_ADDRESS,
+      topics: [TOPIC0]
+    }).then(console.log);
+>
+[
+  {
+    address: '0x753E6c49f263Cd34592664dE30F97Ac82DF770f0',
+    topics: [
+      '0x616ea41f1d25108990ce3315d377a615ededd0a83e4cdd7fa4daafa31a71724b'
+    ],
+    data: '0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001548656c6c6f2c204861726468617420616761696e210000000000000000000000',
+    blockNumber: 8958578,
+    transactionHash: '0x65b313c7bcff2bca024ae01b8cc7bc721c3cae2e234761c3f3d5fda4adda0bce',
+    transactionIndex: 0,
+    blockHash: '0x00002128000013e6b38c316a5f87d28dd29b6bae9a5af922eada1ff468743cf9',
+    logIndex: 0,
+    removed: false,
+    id: 'log_cb5abb09'
+  },{...}]
+```
