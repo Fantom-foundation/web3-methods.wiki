@@ -1,4 +1,4 @@
-# Web3.ETH
+# Web3.eth
 
 The main package `web3.eth` contains simple API references that can help get certain information about the connected blockchain. 
 
